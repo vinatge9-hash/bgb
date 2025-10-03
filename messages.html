@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>InstaClone - Messages</title>
+  <script src='https://cdn.tailwindcss.com'></script>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap' rel='stylesheet'>
+</head>
+<body class='font-sans'>
+  <header class='bg-white sticky top-0 z-50 border-b'>
+    <div class='max-w-7xl mx-auto px-4 py-3 flex items-center justify-between'>
+      <span class='text-2xl font-semibold'>InstaClone</span>
+      <nav class='hidden md:flex space-x-6'>
+        <a href='index.html' class='text-gray-700 hover:text-gray-900'>Home</a>
+        <a href='explore.html' class='text-gray-700 hover:text-gray-900'>Explore</a>
+        <a href='messages.html' class='text-gray-700 hover:text-gray-900'>Messages</a>
+        <a href='profile.html' class='text-gray-700 hover:text-gray-900'>Profile</a>
+      </nav>
+    </div>
+  </header>
+  <main class='max-w-7xl mx-auto p-4'>
+    <section class='grid grid-cols-4 gap-4'>
+      <aside class='col-span-1'>
+        <div class='bg-white rounded-lg shadow p-3'>
+          <div class='font-semibold mb-2'>Chats</div>
+          ${['alex', 'mira', 'noah'].map(u => `<div class='flex items-center gap-2 p-2 rounded hover:bg-gray-100'>
+            <img src='https://pixabay.com/get/g45ace024fba8346708a6f98381b062cb8d646e0fa2af8afb4b8e852daefb34c8a2cb06ef15431d55a8f5a5e27e0fd3fd54292e756a83d4727c282555b3fae7b2_640.jpg}' alt='${u} avatar' class='w-6 h-6 rounded-full'>
+            <span class='text-sm'>${u}</span>
+          </div>`).join('')}
+        </div>
+      </aside>
+      <section class='col-span-3'>
+        <div class='bg-white rounded-lg shadow p-4 h-72 overflow-auto' id='chat-window'>
+          <div class='flex items-end mb-4'>
+            <img src='https://images.pexels.com/photos/3584924/pexels-photo-3584924.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' alt='you' class='w-8 h-8 rounded-full mr-2'>
+            <div class='bg-gray-100 p-2 rounded'>Hey there! Welcome to your messages.</div>
+          </div>
+          <div class='flex items-end mb-4 flex-row-reverse'>
+            <img src='https://images.unsplash.com/photo-1740777790268-98c4be7e5fd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3ODkyNDZ8MHwxfHNlYXJjaHwzfHx1c2VyMnxlbnwwfDB8fHwxNzU5NTE0NTE1fDA&ixlib=rb-4.1.0&q=80&w=1080' alt='partner' class='w-8 h-8 rounded-full ml-2'>
+            <div class='bg-blue-500 text-white p-2 rounded'>Hi! How's it going?</div>
+          </div>
+        </div>
+        <div class='mt-3 flex'>
+          <input id='new-message' class='flex-1 border rounded px-3 py-2' placeholder='Type a message...'>
+          <button id='send' class='ml-2 px-4 py-2 rounded bg-blue-500 text-white'>Send</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script>
+    // Simple localStorage-based chat simulation
+    document.addEventListener('DOMContentLoaded', function(){
+      const windowEl = document.getElementById('chat-window');
+      const input = document.getElementById('new-message');
+      const send = document.getElementById('send');
+      const key = 'chat_history';
+      let history = JSON.parse(localStorage.getItem(key) || '[]');
+      function render(){
+        windowEl.innerHTML = '';
+        history.forEach(msg => {
+          const div = document.createElement('div');
+          div.className = 'flex items-end mb-2';
+          div.style.justifyContent = msg.from === 'you' ? 'flex-end' : 'flex-start';
+          const bubble = `<div class='${msg.from === 'you' ? 'bg-blue-500 text-white' : 'bg-gray-100'} p-2 rounded'>${msg.text}</div>`;
+          div.innerHTML = msg.from === 'you' ? bubble : bubble;
+          windowEl.appendChild(div);
+        });
+      }
+      render();
+      function addMessage(text, from){
+        history.push({text, from});
+        localStorage.setItem(key, JSON.stringify(history));
+        render();
+      }
+      send.addEventListener('click', function(){
+        const text = input.value.trim();
+        if(text){ addMessage(text, 'you'); input.value = ''; }
+      });
+      input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ send.click(); } });
+      // seed a quick auto-response
+      setTimeout(() => addMessage('This is a simulated chat for demonstration.', 'partner'), 1000);
+    });
+  </script>
+</body>
+</html>
