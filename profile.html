@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>InstaClone - Profile</title>
+  <script src='https://cdn.tailwindcss.com'></script>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700&display=swap' rel='stylesheet'>
+</head>
+<body class='font-sans'>
+  <header class='bg-white sticky top-0 z-50 border-b'>
+    <div class='max-w-7xl mx-auto px-4 py-3 flex items-center justify-between'>
+      <div class='flex items-center gap-2'>
+        <span class='text-2xl font-[Montserrat] font-bold'>InstaClone</span>
+      </div>
+      <nav class='hidden md:flex space-x-6'>
+        <a href='index.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Home</a>
+        <a href='explore.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Explore</a>
+        <a href='messages.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Messages</a>
+        <a href='profile.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Profile</a>
+      </nav>
+    </div>
+  </header>
+  <main class='max-w-5xl mx-auto p-4'>
+    <section class='flex items-center space-x-4 mb-6'>
+      <img src='https://images.pexels.com/photos/9159279/pexels-photo-9159279.jpeg?auto=compress&cs=tinysrgb&h=650&w=940' alt='Profile avatar' class='w-14 h-14 rounded-full'>
+      <div>
+        <h1 class='font-[Montserrat] text-2xl'>alex</h1>
+        <p class='text-sm text-gray-600'>Photographer · Traveler · Food lover</p>
+      </div>
+      <button class='ml-auto px-4 py-2 rounded bg-blue-500 text-white font-semibold'>Edit Profile</button>
+    </section>
+
+    <section class='grid grid-cols-3 gap-4'>
+      ${[1,2,3,4,5,6,7,8,9].map(i => `
+        <div class='bg-white rounded-lg overflow-hidden'>
+          <img src='https://images.unsplash.com/photo-1755109538071-dc0d85ac0f96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3ODkyNDZ8MHwxfHNlYXJjaHwzfHxwcm9maWxlJTI0JTdCaXxlbnwwfDB8fHwxNzU5NTE0NTE5fDA&ixlib=rb-4.1.0&q=80&w=1080}' alt='Profile post ${i}' class='w-full h-28 object-cover'>
+        </div>`).join('')}
+    </section>
+  </main>
+</body>
+</html>
