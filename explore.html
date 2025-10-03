@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>InstaClone - Explore</title>
+  <script src='https://cdn.tailwindcss.com'></script>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700&display=swap' rel='stylesheet'>
+</head>
+<body class='font-sans'>
+  <header class='bg-white sticky top-0 z-50 border-b'>
+    <div class='max-w-7xl mx-auto px-4 py-3 flex items-center justify-between'>
+      <div class='flex items-center gap-2'>
+        <span class='text-2xl font-[Montserrat] font-bold'>InstaClone</span>
+      </div>
+      <nav class='hidden md:flex space-x-6'>
+        <a href='index.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Home</a>
+        <a href='explore.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Explore</a>
+        <a href='messages.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Messages</a>
+        <a href='profile.html' class='text-gray-700 hover:text-gray-900 font-semibold'>Profile</a>
+      </nav>
+    </div>
+  </header>
+  <main class='max-w-7xl mx-auto p-4'>
+    <section class='grid grid-cols-2 md:grid-cols-3 gap-4'>
+      <!-- grid items -->
+      ${[1,2,3,4,5,6].map(i => `
+        <div class='bg-white rounded-lg shadow-md overflow-hidden'>
+          <img src='https://pixabay.com/get/gf442259e30ee4c704672034cf59ed3f864ed8b48095a5e273be65bf21a221ee6ee082d0ec324a8cb4fe72ed4ca647e06067b278348c8a8edc27a134926b08c78_640.jpg}' alt='Explore image ${i}' class='w-full h-40 object-cover'>
+          <div class='p-2 flex items-center justify-between'>
+            <span class='text-sm font-semibold'>user${i}</span>
+            <button class='like-btn text-gray-700' data-id='e${i}' aria-label='Like'>
+              <svg width='20' height='20' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+                <path d='M12.1 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 4 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18 4 20 6 20 8.5c0 3.78-3.4 6.86-8.65 11.54L12.1 21.35z' fill='currentColor'/>
+              </svg>
+            </button>
+          </div>
+        </div>`).join('')}
+    </section>
+  </main>
+
+  <script>
+    // Simple like interactions for explore grid
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.like-btn').forEach(btn => {
+        const id = btn.dataset.id;
+        const saved = localStorage.getItem('liked_' + id);
+        if (saved === '1') btn.classList.add('text-pink-500');
+        btn.addEventListener('click', function(){
+          const isLiked = localStorage.getItem('liked_' + id) === '1';
+          if (isLiked){
+            localStorage.setItem('liked_' + id, '0');
+            btn.classList.remove('text-pink-500');
+          } else {
+            localStorage.setItem('liked_' + id, '1');
+            btn.classList.add('text-pink-500');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
